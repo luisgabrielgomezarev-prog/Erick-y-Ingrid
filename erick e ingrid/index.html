@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>忍 Agenda Escolar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Decoración de tinta de fondo -->
+  <div class="tinta-fondo" aria-hidden="true">
+    <span class="kanji k1">忍</span>
+    <span class="kanji k2">道</span>
+    <span class="kanji k3">剣</span>
+    <span class="kanji k4">義</span>
+  </div>
+
+  <!-- PANEL IZQUIERDO -->
+  <aside class="panel-scroll">
+
+    <div class="titulo-bloque">
+      <div class="mon">忍</div>
+      <div>
+        <h1 class="titulo-principal">AGENDA ESCOLAR</h1>
+        <p class="titulo-sub">Tablero de tareas académicas — 義</p>
+      </div>
+    </div>
+
+    <div class="divider"><span>— Nueva tarea —</span></div>
+
+    <div class="campo-grupo">
+      <label class="campo-label">Nombre de la tarea</label>
+      <input type="text" id="input-nombre" class="campo-input" placeholder="Ej: Resolver integrales...">
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label">Materia</label>
+      <input type="text" id="input-materia" class="campo-input" placeholder="Ej: Matemáticas...">
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label">Fecha de entrega</label>
+      <input type="date" id="input-fecha" class="campo-input">
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label">Prioridad</label>
+      <select id="input-prioridad" class="campo-input">
+        <option value="alta">⛩ Alta prioridad</option>
+        <option value="media" selected>⚔ Prioridad media</option>
+        <option value="baja">🌿 Baja prioridad</option>
+      </select>
+    </div>
+
+    <button class="btn-grabar" onclick="agregarTarea()">⚔ Registrar tarea</button>
+
+    <div class="divider"><span>— Archivos —</span></div>
+
+    <div class="btn-fila">
+      <button class="btn-kanji" onclick="exportarJSON()">↑ Exportar</button>
+      <label class="btn-kanji">↓ Importar
+        <input type="file" id="input-json" accept=".json" onchange="importarJSON(event)" style="display:none">
+      </label>
+      <button class="btn-kanji btn-sangre" onclick="limpiarDatos()">✕ Borrar</button>
+    </div>
+
+    <div class="divider"><span>— Filtrar —</span></div>
+
+    <select id="filtro-materia" class="campo-input">
+      <option value="">Todas las materias</option>
+    </select>
+
+    <select id="filtro-orden" class="campo-input mt8">
+      <option value="">Sin orden</option>
+      <option value="urgente">⏳ Más urgente</option>
+      <option value="prioridad">⛩ Por prioridad</option>
+    </select>
+
+    <div class="divider"><span>— Resumen —</span></div>
+
+    <div class="conteo">
+      <div class="conteo-fila">
+        <span>Por hacer</span>
+        <span class="conteo-num" id="cnt-porhacer">0</span>
+      </div>
+      <div class="conteo-fila">
+        <span>En progreso</span>
+        <span class="conteo-num rojo" id="cnt-enproceso">0</span>
+      </div>
+      <div class="conteo-fila">
+        <span>Entregadas</span>
+        <span class="conteo-num dorado" id="cnt-terminado">0</span>
+      </div>
+    </div>
+
+    <div class="sello">義</div>
+
+  </aside>
+
+  <!-- PANEL DERECHO: columnas -->
+  <main class="panel-misiones">
+
+    <div class="columna">
+      <div class="col-cabeza cabeza-espera">
+        <span class="col-kanji">待</span>
+        <span class="col-titulo">POR HACER</span>
+      </div>
+      <div class="col-lista" id="col-porhacer"></div>
+    </div>
+
+    <div class="columna">
+      <div class="col-cabeza cabeza-batalla">
+        <span class="col-kanji">戦</span>
+        <span class="col-titulo">EN PROGRESO</span>
+      </div>
+      <div class="col-lista" id="col-enproceso"></div>
+    </div>
+
+    <div class="columna">
+      <div class="col-cabeza cabeza-victoria">
+        <span class="col-kanji">勝</span>
+        <span class="col-titulo">ENTREGADO</span>
+      </div>
+      <div class="col-lista" id="col-terminado"></div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
